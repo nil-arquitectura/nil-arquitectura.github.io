@@ -123,10 +123,14 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <style>
 .musica{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(50vw - 240px + 12px));width:46px;height:46px;border-radius:50%;padding:0;color:var(--montana-d);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .6s 1s}
 .s4 .musica{opacity:1}
+.idioma{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:max(12px,calc(50vw - 240px + 12px));height:46px;padding:0 5px;border-radius:23px;display:flex;align-items:center;gap:2px;font:14px "IM Fell English SC",serif;letter-spacing:.06em}
+.idioma a{min-width:42px;height:36px;display:grid;place-items:center;border-radius:18px;color:var(--montana-d);text-decoration:none}
+.idioma a[aria-current]{background:linear-gradient(160deg,rgba(103,114,147,.72),rgba(78,88,120,.55));color:#fff}
 .musica svg{width:20px;height:20px;position:relative}
 .musica.on svg{animation:gira 4s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 </style>
+<nav class="idioma lg" aria-label="Idioma / Langue"><a href="./" lang="es" aria-current="page">ES</a><a href="fr.html" lang="fr">FR</a></nav>
 <button class="musica lg" id="musica" aria-label="Música (pendiente)" title="Música pendiente: aún no hay canción">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
 </button>
@@ -217,7 +221,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 </style>
 <section id="nosotros" class="panel">
   <h2>Nosotros</h2>
-  <p class="frase">Texto de ejemplo: «Entre montañas y flores silvestres, decidimos caminar juntos el mismo sendero».</p>
+  <p class="frase">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia, el próximo 3 de junio de 2027.</p>
+  <p class="frase">Después de la ceremonia, los invitamos a continuar la celebración en Combloux, en los Alpes.</p>
   <div class="marco lg">Espacio para lo que elijan aquí</div>
   <img class="oxst" src="st_oxford_die.webp" alt="Oxford, el perrito de los novios" width="372" height="507">
 </section>
@@ -273,8 +278,9 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 </style>
 <section id="donde" class="panel">
   <h2 style="margin-top:-28px;margin-bottom:.45em">Cuándo y dónde</h2>
-  <div class="lugar lg" style="position:relative"><h3>Ceremonia<img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">17:00 h</div><p>Lugar por confirmar</p><a class="btn lg" href="https://maps.google.com" target="_blank" rel="noopener">Cómo llegar</a></div>
-  <div class="lugar lg" style="position:relative"><h3>Recepción<img class="die" src="st_copas_die.webp" alt="" aria-hidden="true"></h3><div class="h">19:00 h</div><p>Lugar por confirmar</p><a class="btn lg" href="https://maps.google.com" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="lugar lg" style="position:relative"><h3>Ceremonia<img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">17:00 h</div><p>Mairie d’Aix-les-Bains<br>Aix-les-Bains, Francia</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+d%27Aix-les-Bains" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="lugar lg" style="position:relative"><h3>Recepción<img class="die" src="st_copas_die.webp" alt="" aria-hidden="true"></h3><div class="h">19:00 h</div><p>Combloux, en los Alpes franceses</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Combloux%2C+France" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="lugar lg"><h3>Código de vestimenta</h3><p style="margin:6px 0 0">Casual formal</p></div>
   <ul class="itin lg" id="itin"></ul>
   <p class="nota">Horarios de ejemplo</p>
 </section>
@@ -364,7 +370,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title='Aún no hay canción cargada';return}
     if(a.paused){a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{a.pause();$('musica').classList.remove('on')}});
   // Cuenta regresiva (fecha de ejemplo)
-  const boda=new Date(2027,5,3,17,0); /* 3 de junio de 2027; la hora (17:00) es provisional */ const p2=n=>String(n).padStart(2,'0');
+  const boda=new Date(Date.UTC(2027,5,3,15,0)); /* 3 de junio de 2027, 17:00 hora de Francia (provisional) */ const p2=n=>String(n).padStart(2,'0');
   const tic=()=>{let t=Math.max(0,boda-new Date());const d=Math.floor(t/864e5);t%=864e5;
     $('cd-d').textContent=d;$('cd-h').textContent=p2(Math.floor(t/36e5));$('cd-m').textContent=p2(Math.floor(t%36e5/6e4));$('cd-s').textContent=p2(Math.floor(t%6e4/1e3))};
   tic();setInterval(tic,1000);
