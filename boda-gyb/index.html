@@ -6,10 +6,10 @@
 <title>Gabriela & Baptiste</title>
 <meta name="claude:search" content="Invitación de boda web de una sola página: un paisaje en acuarela de montañas y flores silvestres con los novios ilustrados queda fijo de fondo, y el scroll funciona como un paseo por el sendero: el paisaje se acerca hacia los novios con capas en profundidad, caen pétalos de acuarela y un ramito recorre el camino y el contenido aparece sobre bandas de neblina de vidrio estilo Liquid Glass. Se abre desde un sobre con sello de lacre: portada con monograma y cuenta regresiva, álbum de fotos en polaroid y clips de invitados, cuándo y dónde con mapas, confirmación por WhatsApp y lluvia de sobres.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Gabriela y Baptiste se casan · Jueves 3 de junio de 2027. Abre tu invitación.">
+<meta name="description" content="Gabriela y Baptiste se casan · Gabriela et Baptiste se marient · 3 de junio de 2027 · 3 juin 2027">
 <meta property="og:type" content="website">
-<meta property="og:title" content="¡Nos casamos! Gabriela & Baptiste">
-<meta property="og:description" content="Tienes una invitación · Jueves 3 de junio de 2027">
+<meta property="og:title" content="Gabriela & Baptiste · ¡Nos casamos! · Nous nous marions !">
+<meta property="og:description" content="Jueves 3 de junio de 2027 · Jeudi 3 juin 2027">
 <meta property="og:url" content="https://nil-arquitectura.github.io/boda-gyb/">
 <meta property="og:image" content="https://nil-arquitectura.github.io/boda-gyb/sobre-whatsapp.jpg">
 <meta property="og:image:width" content="1200">
@@ -114,8 +114,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     <div class="pocket paper"></div>
     <div class="to">Gabriela &amp; Baptiste</div>
     <div class="flap"><i class="paper"></i><i class="paper"></i></div>
-    <button class="seal" id="seal" aria-label="Abrir la invitación"><img src="sello.webp" alt="" width="400" height="404"></button>
-    <p class="hint">Toca el sello para abrir</p>
+    <button class="seal" id="seal" aria-label="Abrir la invitación" data-fr-aria-label="Ouvrir l’invitation"><img src="sello.webp" alt="" width="400" height="404"></button>
+    <p class="hint"><span data-fr="Touchez le sceau pour ouvrir">Toca el sello para abrir</span></p>
   </div>
 </div>
 
@@ -123,15 +123,16 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <style>
 .musica{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(50vw - 240px + 12px));width:46px;height:46px;border-radius:50%;padding:0;color:var(--montana-d);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .6s 1s}
 .s4 .musica{opacity:1}
-.idioma{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:max(12px,calc(50vw - 240px + 12px));height:46px;padding:0 5px;border-radius:23px;display:flex;align-items:center;gap:2px;font:14px "IM Fell English SC",serif;letter-spacing:.06em}
-.idioma a{min-width:42px;height:36px;display:grid;place-items:center;border-radius:18px;color:var(--montana-d);text-decoration:none}
-.idioma a[aria-current]{background:linear-gradient(160deg,rgba(103,114,147,.72),rgba(78,88,120,.55));color:#fff}
+.idioma{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:max(12px,calc(50vw - 240px + 12px));height:46px;padding:0 5px;border-radius:23px;display:flex;align-items:center;gap:2px}
+.idioma button{min-width:42px;height:36px;padding:0;border:0;border-radius:18px;background:none;cursor:pointer;font:14px "IM Fell English SC",serif;letter-spacing:.06em;color:var(--montana-d);-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+.idioma button[aria-pressed="true"]{background:linear-gradient(160deg,rgba(103,114,147,.72),rgba(78,88,120,.55));color:#fff}
+[data-fr],[data-fr] *{transition:opacity .25s ease}.cambiando [data-fr]{opacity:0}
 .musica svg{width:20px;height:20px;position:relative}
 .musica.on svg{animation:gira 4s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 </style>
-<nav class="idioma lg" aria-label="Idioma / Langue"><a href="./" lang="es" aria-current="page">ES</a><a href="fr.html" lang="fr">FR</a></nav>
-<button class="musica lg" id="musica" aria-label="Música (pendiente)" title="Música pendiente: aún no hay canción">
+<nav class="idioma lg" aria-label="Idioma · Langue"><button type="button" data-l="es" lang="es" aria-pressed="true">ES</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button></nav>
+<button class="musica lg" id="musica" aria-label="Música (pendiente)" data-fr-aria-label="Musique (à venir)" title="Música pendiente: aún no hay canción" data-fr-title="Musique à venir">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
 </button>
 <audio id="audio" loop preload="none"></audio>
@@ -196,14 +197,14 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 @media (max-height:700px){#inicio{padding-top:70px}.names{font-size:calc(var(--w)*.135)}.mono{width:56px}}
 </style>
 <section id="inicio">
-  <img class="mono" hidden src="monograma.svg" alt="Monograma G y B" width="687" height="687">
-  <p class="pre">¡Nos casamos!</p>
+  <img class="mono" hidden src="monograma.svg" alt="Monograma G y B" data-fr-alt="Monogramme G et B" width="687" height="687">
+  <p class="pre"><span data-fr="Nous nous marions&amp;nbsp;!">¡Nos casamos!</span></p>
   <h1 class="names"><span class="n1">Gabriela</span><span class="amp">&amp;</span><span class="n2">Baptiste</span></h1>
-  <p class="fecha">Jueves 3 · junio · 2027</p>
-  <div class="cuenta lg" aria-label="Cuenta regresiva para la boda">
-    <div><b id="cd-d">–</b><small>días</small></div><div><b id="cd-h">–</b><small>horas</small></div><div><b id="cd-m">–</b><small>min</small></div><div><b id="cd-s">–</b><small>seg</small></div>
+  <p class="fecha"><span data-fr="Jeudi 3 · juin · 2027">Jueves 3 · junio · 2027</span></p>
+  <div class="cuenta lg" aria-label="Cuenta regresiva para la boda" data-fr-aria-label="Compte à rebours jusqu’au mariage">
+    <div><b id="cd-d">–</b><small><span data-fr="jours">días</span></small></div><div><b id="cd-h">–</b><small><span data-fr="heures">horas</span></small></div><div><b id="cd-m">–</b><small>min</small></div><div><b id="cd-s">–</b><small><span data-fr="sec">seg</span></small></div>
   </div>
-  <p class="baja lg">Desliza ↓</p>
+  <p class="baja lg"><span data-fr="Faites défiler ↓">Desliza ↓</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -220,11 +221,11 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .marco{margin:22px auto 0;max-width:300px;aspect-ratio:4/3;border-radius:28px;display:grid;place-items:center;text-align:center;font-style:italic;color:var(--montana-d)}
 </style>
 <section id="nosotros" class="panel">
-  <h2>Nosotros</h2>
-  <p class="frase">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia, el próximo 3 de junio de 2027.</p>
-  <p class="frase">Después de la ceremonia, los invitamos a continuar la celebración en Combloux, en los Alpes.</p>
-  <div class="marco lg">Espacio para lo que elijan aquí</div>
-  <img class="oxst" src="st_oxford_die.webp" alt="Oxford, el perrito de los novios" width="372" height="507">
+  <h2><span data-fr="Nous deux">Nosotros</span></h2>
+  <p class="frase" data-fr="Nous avons le plaisir de vous inviter à notre mariage à la Mairie d’&lt;span style=&quot;white-space:nowrap&quot;&gt;Aix-les-Bains&lt;/span&gt; le 3 juin 2027.">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia, el próximo 3 de junio de 2027.</p>
+  <p class="frase" data-fr="À la suite de la cérémonie, rejoignez-nous à Combloux pour célébrer l’événement.">Después de la ceremonia, los invitamos a continuar la celebración en Combloux, en los Alpes.</p>
+  <div class="marco lg"><span data-fr="Espace pour ce que vous choisirez">Espacio para lo que elijan aquí</span></div>
+  <img class="oxst" src="st_oxford_die.webp" alt="Oxford, el perrito de los novios" data-fr-alt="Oxford, le petit chien des mariés" width="372" height="507">
 </section>
 
 <div class="hueco"></div>
@@ -244,20 +245,20 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .form .btn{width:100%;font-size:15px;letter-spacing:.03em;padding:0 16px}
 </style>
 <section id="rsvp" class="panel">
-  <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span><h2>Confirma tu asistencia</h2>
-  <p class="intro">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+  <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span><h2><span data-fr="Confirmez votre présence">Confirma tu asistencia</span></h2>
+  <p class="intro"><span data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span></p>
   <form class="form" id="formrsvp" novalidate>
-    <label for="nombre">Nombre o familia<input id="nombre" autocomplete="name" placeholder="Ej. Familia López"></label>
-    <fieldset class="opc"><legend>¿Nos acompañas?</legend>
-      <input type="radio" name="asiste" id="si" value="si" checked><label for="si" class="lg">Sí, ahí estaré</label>
-      <input type="radio" name="asiste" id="no" value="no"><label for="no" class="lg">No podré ir</label>
+    <label for="nombre"><span data-fr="Nom ou famille">Nombre o familia</span><input id="nombre" autocomplete="name" placeholder="Ej. Familia López" data-fr-placeholder="Ex. Famille Martin"></label>
+    <fieldset class="opc"><legend><span data-fr="Serez-vous des nôtres&amp;nbsp;?">¿Nos acompañas?</span></legend>
+      <input type="radio" name="asiste" id="si" value="si" checked><label for="si" class="lg"><span data-fr="Oui, je serai là">Sí, ahí estaré</span></label>
+      <input type="radio" name="asiste" id="no" value="no"><label for="no" class="lg"><span data-fr="Je ne pourrai pas venir">No podré ir</span></label>
     </fieldset>
-    <label for="personas" id="lblpers">Número de personas<select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-    <label for="mensaje">Mensaje para los novios (opcional)<textarea id="mensaje"></textarea></label>
+    <label for="personas" id="lblpers"><span data-fr="Nombre de personnes">Número de personas</span><select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label for="mensaje"><span data-fr="Message pour les mariés (facultatif)">Mensaje para los novios (opcional)</span><textarea id="mensaje"></textarea></label>
     <p class="err" id="err" aria-live="polite"></p>
-    <button class="btn lg tinta">Confirmar por WhatsApp</button>
+    <button class="btn lg tinta"><span data-fr="Confirmer par WhatsApp">Confirmar por WhatsApp</span></button>
   </form>
-  <p class="nota">Número de WhatsApp pendiente: por ahora se abre WhatsApp para elegir el contacto</p>
+  <p class="nota"><span data-fr="Numéro WhatsApp à venir&amp;nbsp;: pour l’instant, WhatsApp s’ouvre pour choisir le contact">Número de WhatsApp pendiente: por ahora se abre WhatsApp para elegir el contacto</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -277,12 +278,12 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .itin i{width:10px;height:10px;border-radius:50%;background:#E9C85C;margin-left:7px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
 </style>
 <section id="donde" class="panel">
-  <h2 style="margin-top:-28px;margin-bottom:.45em">Cuándo y dónde</h2>
-  <div class="lugar lg" style="position:relative"><h3>Ceremonia<img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">17:00 h</div><p>Mairie d’Aix-les-Bains<br>Aix-les-Bains, Francia</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+d%27Aix-les-Bains" target="_blank" rel="noopener">Cómo llegar</a></div>
-  <div class="lugar lg" style="position:relative"><h3>Recepción<img class="die" src="st_copas_die.webp" alt="" aria-hidden="true"></h3><div class="h">19:00 h</div><p>Combloux, en los Alpes franceses</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Combloux%2C+France" target="_blank" rel="noopener">Cómo llegar</a></div>
-  <div class="lugar lg"><h3>Código de vestimenta</h3><p style="margin:6px 0 0">Casual formal</p></div>
+  <h2 style="margin-top:-28px;margin-bottom:.45em"><span data-fr="Quand et où">Cuándo y dónde</span></h2>
+  <div class="lugar lg" style="position:relative"><h3><span data-fr="Cérémonie">Ceremonia</span><img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">17:00 h</div><p data-fr="Mairie d’Aix-les-Bains&lt;br&gt;Aix-les-Bains, France">Mairie d’Aix-les-Bains<br>Aix-les-Bains, Francia</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+d%27Aix-les-Bains" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
+  <div class="lugar lg" style="position:relative"><h3><span data-fr="Réception">Recepción</span><img class="die" src="st_copas_die.webp" alt="" aria-hidden="true"></h3><div class="h">19:00 h</div><p data-fr="Combloux, dans les Alpes">Combloux, en los Alpes franceses</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Combloux%2C+France" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
+  <div class="lugar lg"><h3 data-fr="Tenue">Código de vestimenta</h3><p style="margin:6px 0 0" data-fr="Tenue correcte exigée">Casual formal</p></div>
   <ul class="itin lg" id="itin"></ul>
-  <p class="nota">Horarios de ejemplo</p>
+  <p class="nota"><span data-fr="Horaires à confirmer">Horarios de ejemplo</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -297,11 +298,11 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 @keyframes cae{from{opacity:0;transform:translateY(-20px) rotate(0)}}
 </style>
 <section id="album" class="panel">
-  <span class="stk lg top" aria-hidden="true"><img src="st_camara.webp" alt=""></span><h2>Su mirada</h2>
-  <p class="intro">Ustedes ven la boda desde ángulos que nosotros no. Compartan aquí sus fotos del día.</p>
+  <span class="stk lg top" aria-hidden="true"><img src="st_camara.webp" alt=""></span><h2><span data-fr="Votre regard">Su mirada</span></h2>
+  <p class="intro"><span data-fr="Vous voyez le mariage sous des angles que nous ne verrons pas. Partagez ici vos photos de la journée.">Ustedes ven la boda desde ángulos que nosotros no. Compartan aquí sus fotos del día.</span></p>
   <div class="polas" id="polas"></div>
-  <div class="centro"><label class="btn lg" for="fotos">Subir mis fotos</label><input type="file" id="fotos" accept="image/*" multiple hidden></div>
-  <p class="nota">Por ahora las fotos solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</p>
+  <div class="centro"><label class="btn lg" for="fotos"><span data-fr="Ajouter mes photos">Subir mis fotos</span></label><input type="file" id="fotos" accept="image/*" multiple hidden></div>
+  <p class="nota"><span data-fr="Pour l’instant, les photos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora las fotos solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -319,21 +320,21 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .err{color:#8e3f4b;font-size:14px;text-align:center;min-height:1em;margin:10px 0 0}
 </style>
 <section id="clips" class="panel">
-  <h2>Sus clips</h2>
-  <p class="intro">Un brindis, un paso de baile, un abrazo: compartan sus videos del día, de hasta 30 segundos.</p>
-  <label class="clip lg" for="vids" id="clip"><video id="clipv" muted loop playsinline></video><span class="cta"><i></i>Toca para subir tu clip</span><span class="cuantos lg" id="cuantos" hidden></span></label>
+  <h2><span data-fr="Vos vidéos">Sus clips</span></h2>
+  <p class="intro"><span data-fr="Un toast, un pas de danse, une accolade&amp;nbsp;: partagez vos vidéos de la journée, de 30 secondes maximum.">Un brindis, un paso de baile, un abrazo: compartan sus videos del día, de hasta 30 segundos.</span></p>
+  <label class="clip lg" for="vids" id="clip"><video id="clipv" muted loop playsinline></video><span class="cta"><i></i><span data-fr="Touchez pour ajouter votre vidéo">Toca para subir tu clip</span></span><span class="cuantos lg" id="cuantos" hidden></span></label>
   <input type="file" id="vids" accept="video/*" multiple hidden>
   <p class="err" id="avisoclip" aria-live="polite"></p>
-  <p class="nota">Por ahora los clips solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</p>
+  <p class="nota"><span data-fr="Pour l’instant, les vidéos ne s’affichent que sur votre téléphone&amp;nbsp;; elles seront enregistrées dans le dossier Drive dès qu’il sera prêt">Por ahora los clips solo se ven en tu teléfono; se guardarán en la carpeta de Drive cuando la confirmemos</span></p>
 </section>
 
 <div class="hueco"></div>
 
 <!-- 5 · REGALOS -->
 <section id="regalos" class="panel" style="text-align:center">
-  <h2>Regalos</h2>
-  <p class="intro">Su presencia es lo más importante. Si desean tener un detalle con nosotros:</p>
-  <div class="lugar lg" style="margin:0 auto;max-width:340px;position:relative"><h3>Lluvia de sobres<img class="die" src="st_regalo_die.webp" alt="" aria-hidden="true"></h3><p style="margin:4px 0 0">Habrá un buzón el día del evento</p></div>
+  <h2><span data-fr="Cadeaux">Regalos</span></h2>
+  <p class="intro"><span data-fr="Votre présence est notre plus beau cadeau. Si vous souhaitez nous faire un présent&amp;nbsp;:">Su presencia es lo más importante. Si desean tener un detalle con nosotros:</span></p>
+  <div class="lugar lg" style="margin:0 auto;max-width:340px;position:relative"><h3><span data-fr="Urne à enveloppes">Lluvia de sobres</span><img class="die" src="st_regalo_die.webp" alt="" aria-hidden="true"></h3><p style="margin:4px 0 0"><span data-fr="Une urne sera à disposition le jour du mariage">Habrá un buzón el día del evento</span></p></div>
 </section>
 
 <div class="hueco"></div>
@@ -346,10 +347,10 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .fin{height:58vh;height:58svh}
 </style>
 <section id="cierre" class="panel">
-  <span class="stk lg top" aria-hidden="true"><img src="st_ave.webp" alt=""></span><h2>¡Los esperamos!</h2>
-  <p>Con cariño, Gabriela &amp; Baptiste</p>
-  <p style="margin-top:14px">¿Tienes alguna duda? Escríbenos directo</p>
-  <a class="btn lg tinta" id="wa2" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Dudas por WhatsApp</a>
+  <span class="stk lg top" aria-hidden="true"><img src="st_ave.webp" alt=""></span><h2><span data-fr="Nous vous attendons&amp;nbsp;!">¡Los esperamos!</span></h2>
+  <p><span data-fr="Avec tendresse,">Con cariño,</span> Gabriela &amp; Baptiste</p>
+  <p style="margin-top:14px"><span data-fr="Une question&amp;nbsp;? Écrivez-nous directement">¿Tienes alguna duda? Escríbenos directo</span></p>
+  <a class="btn lg tinta" id="wa2" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-fr="Questions par WhatsApp">Dudas por WhatsApp</span></a>
 </section>
 <div class="fin"></div>
 </main>
@@ -367,7 +368,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     b.classList.add('s1');setTimeout(()=>b.classList.add('s2'),350);setTimeout(()=>b.classList.add('s3'),1150);setTimeout(fin,2450);setTimeout(()=>$('sobre').style.display='none',4200)};
   $('seal').addEventListener('click',abrir);
   // Música (se conecta cuando tengamos la canción)
-  $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title='Aún no hay canción cargada';return}
+  $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title=document.documentElement.lang==='fr'?'Musique à venir':'Aún no hay canción cargada';return}
     if(a.paused){a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{a.pause();$('musica').classList.remove('on')}});
   // Cuenta regresiva (fecha de ejemplo)
   const boda=new Date(Date.UTC(2027,5,3,15,0)); /* 3 de junio de 2027, 17:00 hora de Francia (provisional) */ const p2=n=>String(n).padStart(2,'0');
@@ -378,19 +379,22 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   const cols=['#9BBDC9','#C2CB8F','#D9A3AE','#8488AF','#E9C85C','#899F75'];
   $('polas').innerHTML=cols.map((c,i)=>`<div class="lg" style="--r:${[-3,2,-1.5,2.5,-2,1][i]}deg;--c:${c}77"><i></i></div>`).join('');
   // Itinerario
-  const it=[['17:00','Ceremonia','anillos'],['18:00','Cóctel','martini'],['19:00','Recepción','copas'],['20:30','Cena','cubiertos'],['22:00','Baile','baile']];
-  $('itin').innerHTML=it.map(([h,t,k],n)=>`<li><b>${h}</b><img class="mini${k==='baile'?' grande':''}" src="st_${k}_die.webp" alt="" style="--g:${n%2?7:-7}deg"><span>${t}</span></li>`).join('');
+  const FR=()=>document.documentElement.lang==='fr';
+  const it=[['17:00','Ceremonia','Cérémonie','anillos'],['18:00','Cóctel','Cocktail','martini'],['19:00','Recepción','Réception','copas'],['20:30','Cena','Dîner','cubiertos'],['22:00','Baile','Soirée dansante','baile']];
+  const pintaIt=()=>$('itin').innerHTML=it.map(([h,es,fr,k],n)=>[h,FR()?fr:es,k]).map(([h,t,k],n)=>`<li><b>${h}</b><img class="mini${k==='baile'?' grande':''}" src="st_${k}_die.webp" alt="" style="--g:${n%2?7:-7}deg"><span>${t}</span></li>`).join('');
   // Confirmación de asistencia → WhatsApp
   const tel=''; // número de los novios con lada, ej. 5214421234567 (se usa en ambos botones)
-  $('wa2').href=`https://wa.me/${tel}?text=${encodeURIComponent('Hola Gabriela y Baptiste, tengo una duda sobre la boda:')}`;
+  const ponWa2=()=>$('wa2').href=`https://wa.me/${tel}?text=${encodeURIComponent(FR()?'Bonjour Gabriela et Baptiste, j’ai une question sur le mariage :':'Hola Gabriela y Baptiste, tengo una duda sobre la boda:')}`;
+  pintaIt();ponWa2();addEventListener('idioma',()=>{pintaIt();ponWa2();$('err').textContent='';$('avisoclip').textContent=''});
   const asiste=()=>$('si').checked;
   const pers=()=>{$('lblpers').style.display=asiste()?'':'none'};
   $('si').addEventListener('change',pers);$('no').addEventListener('change',pers);
   $('formrsvp').addEventListener('submit',e=>{e.preventDefault();
-    const n=$('nombre').value.trim();if(!n){$('err').textContent='Escribe tu nombre para confirmar.';$('nombre').focus();return}$('err').textContent='';
+    const n=$('nombre').value.trim();if(!n){$('err').textContent=FR()?'Indiquez votre nom pour confirmer.':'Escribe tu nombre para confirmar.';$('nombre').focus();return}$('err').textContent='';
     const p=+$('personas').value,m=$('mensaje').value.trim();
-    let t=asiste()?`Hola, soy ${n}. Confirmo mi asistencia a la boda de Gabriela y Baptiste: ${p} ${p>1?'personas':'persona'}.`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Gabriela y Baptiste.`;
-    if(m)t+=`\n\nMensaje: ${m}`;
+    let t=FR()?(asiste()?`Bonjour, c’est ${n}. Je confirme ma présence au mariage de Gabriela et Baptiste : ${p} ${p>1?'personnes':'personne'}.`:`Bonjour, c’est ${n}. Malheureusement, je ne pourrai pas assister au mariage de Gabriela et Baptiste.`)
+      :(asiste()?`Hola, soy ${n}. Confirmo mi asistencia a la boda de Gabriela y Baptiste: ${p} ${p>1?'personas':'persona'}.`:`Hola, soy ${n}. Lamentablemente no podré asistir a la boda de Gabriela y Baptiste.`);
+    if(m)t+=FR()?`\n\nMessage : ${m}`:`\n\nMensaje: ${m}`;
     const a=document.createElement('a');a.href=`https://wa.me/${tel}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.click()});
   // Fotos de invitados en formato polaroid (vista previa local)
   $('fotos').addEventListener('change',e=>{const box=$('polas');
@@ -404,7 +408,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   $('vids').addEventListener('change',e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('video/'));e.target.value='';const largos=[];let hechos=0;
     fs.forEach(f=>{const url=URL.createObjectURL(f),t=document.createElement('video');t.preload='metadata';t.src=url;
       t.onloadedmetadata=()=>{hechos++;if(t.duration>30.5){largos.push(f.name);URL.revokeObjectURL(url)}else{nclips++;const v=$('clipv');v.src=url;v.play().catch(()=>{});$('clip').classList.add('con');const c=$('cuantos');c.hidden=false;c.textContent=nclips>1?`${nclips} clips · toca para agregar más`:'Tu clip · toca para agregar más'}
-        if(hechos===fs.length)$('avisoclip').textContent=largos.length?`${largos.length>1?'Estos clips duran':'Este clip dura'} más de 30 segundos: ${largos.join(', ')}. Recórtalo desde tu galería y vuelve a subirlo.`:''}})});
+        if(hechos===fs.length)$('avisoclip').textContent=largos.length?(FR()?`${largos.length>1?'Ces vidéos durent':'Cette vidéo dure'} plus de 30 secondes : ${largos.join(', ')}. Raccourcissez-la depuis votre galerie et ajoutez-la à nouveau.`:`${largos.length>1?'Estos clips duran':'Este clip dura'} más de 30 segundos: ${largos.join(', ')}. Recórtalo desde tu galería y vuelve a subirlo.`):''}})});
   // ===== Movimiento con el scroll (a partir de «Nosotros») =====
   const l1=$('l1'),l2=$('l2'),nov=$('nov'),glow=$('glow'),cv=$('petalos'),cx=cv.getContext('2d'),nos=$('nosotros'),hoja=$('hoja');
   const clamp=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t);
@@ -462,6 +466,27 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   if(reduce)document.querySelectorAll('[data-r]').forEach(el=>el.classList.add('in'));
   // Scroll suave con inercia en escritorio (en celular se respeta el scroll nativo)
   if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.09,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+}
+</script>
+<script>
+/* Idioma: una sola liga. ES por omisión; FR con ?l=fr, #fr, si el invitado ya lo eligió, o si su teléfono está en francés */
+{
+  const H=document.documentElement, ATR=['alt','aria-label','placeholder','title'];
+  const els=[...document.querySelectorAll('[data-fr]')], aels=ATR.flatMap(a=>[...document.querySelectorAll('[data-fr-'+a+']')].map(e=>[e,a,e.getAttribute(a),e.getAttribute('data-fr-'+a)]));
+  els.forEach(e=>e.dataset.es=e.innerHTML);
+  const poner=(l,anim)=>{
+    const ok=()=>{H.lang=l;const f=l==='fr';
+      els.forEach(e=>e.innerHTML=f?e.dataset.fr:e.dataset.es);
+      aels.forEach(([e,a,es,fr])=>e.setAttribute(a,f?fr:es));
+      document.querySelectorAll('.idioma button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+      try{localStorage.setItem('gyb-idioma',l)}catch(_){}
+      dispatchEvent(new Event('idioma'));dispatchEvent(new Event('resize'))};
+    if(!anim)return ok();
+    document.body.classList.add('cambiando');setTimeout(()=>{ok();requestAnimationFrame(()=>document.body.classList.remove('cambiando'))},250)};
+  let l='es';const q=new URLSearchParams(location.search).get('l')||location.hash.slice(1);
+  try{l=/^(es|fr)$/.test(q)?q:(localStorage.getItem('gyb-idioma')||((navigator.language||'').toLowerCase().startsWith('fr')?'fr':'es'))}catch(_){}
+  if(l==='fr')poner('fr',false);
+  document.querySelectorAll('.idioma button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l!==H.lang)poner(b.dataset.l,true)}));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
