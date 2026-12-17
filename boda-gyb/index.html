@@ -92,9 +92,9 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .flap i:first-child{background-color:#F3EEE4;filter:drop-shadow(0 1px 1px rgba(80,68,50,.22)) drop-shadow(0 4px 6px rgba(80,68,50,.14))}
 .flap i:last-child{background-color:#E6DFD2;transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0)}
 .seal{-webkit-appearance:none;appearance:none;outline:none;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;top:58%;width:82px;height:83px;margin:-41px 0 0 -41px;z-index:4;border:0;padding:0;cursor:pointer;background:none;border-radius:50%;transition:transform .8s cubic-bezier(.22,.61,.36,1),opacity .6s ease .15s}
-/* sello pegado al papel: sombra de contacto cálida + sombra suave, sin latido; solo un brillo que recorre la cera */
-.seal img{width:100%;height:100%;display:block;filter:saturate(.92) drop-shadow(0 1px .6px rgba(70,60,45,.45)) drop-shadow(0 3px 4px rgba(70,60,45,.22)) drop-shadow(0 8px 10px rgba(70,60,45,.12))}
-.seal:active img{transform:scale(.97)}
+/* sello: la sombra va dentro de la imagen (sin filter CSS, que Safari/iOS dibuja como recuadro) */
+.seal img{position:absolute;left:-20%;top:-19.8%;width:140%;height:152%;max-width:none;display:block;pointer-events:none}
+.seal:active{transform:scale(.97)}
 
 @keyframes pulse{50%{transform:scale(1.06)}}
 .hint{position:absolute;left:0;right:0;top:calc(100% + 26px);bottom:auto;text-align:center;font-style:italic;color:var(--montana-d);transition:opacity .4s}
@@ -114,7 +114,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     <div class="pocket paper"></div>
     <div class="to">Gabriela &amp; Baptiste</div>
     <div class="flap"><i class="paper"></i><i class="paper"></i></div>
-    <button class="seal" id="seal" aria-label="Abrir la invitación" data-fr-aria-label="Ouvrir l’invitation"><img src="sello.webp" alt="" width="400" height="404"></button>
+    <button class="seal" id="seal" aria-label="Abrir la invitación" data-fr-aria-label="Ouvrir l’invitation"><img src="sello-sombra.webp" alt="" width="560" height="614"></button>
     <p class="hint"><span data-fr="Touchez le sceau pour ouvrir">Toca el sello para abrir</span></p>
   </div>
 </div>
@@ -421,6 +421,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Solo pétalos de 5 flores del paisaje, repartidos por toda la escena y en turno para que siempre se vean distintos
   const fam={cosmos:['petalo1','petalo2','petalo3'],margarita:['petalo4','petalo5'],lavanda:['petalo6','petalo7'],lupino:['lupino1','lupino2'],amarillo:['amarillo1','amarillo2']};
   const sprs={};for(const k in fam)sprs[k]=fam[k].map(n=>spr(n,0));
+  /* En celular (<600 px de ancho) los pétalos se dibujan al 60 %: el paisaje se escala por la altura y salían muy grandes */
   /* Largo del pétalo medido en el paisaje (px de bg.webp, 1260 px de ancho): primer plano / plano medio */
   const largo={cosmos:[50,32],margarita:[44,32],lavanda:[26,20],lupino:[26,20],amarillo:[28,21]}; /* ≈1.3× la medida exacta para que se distingan detrás de la neblina */
   const alfa={cosmos:.55,margarita:.95,lavanda:.6,lupino:.6,amarillo:.6};
@@ -433,7 +434,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     for(const q of pet){q.y+=q.vy+vel*.00004;q.sw+=.018;q.fl+=.035;q.r+=q.vr+vel*.0003;q.x+=Math.sin(q.sw)*.0009;
       if(q.y>1.06)nuevo(q,true); if(q.y<-.6)q.y=1.05;
       const im=q.im;if(!im.complete||!im.naturalWidth)continue;
-      const esc=Math.max(W/1260,H/1785),zoom=q.cerca?1+.55*ease(p):1+.14*ease(p),hh=largo[q.f][q.cerca?0:1]*esc*zoom*q.s,ww=hh*im.naturalWidth/im.naturalHeight;
+      const esc=Math.max(W/1260,H/1785)*(W/dpr<600?.6:1),zoom=q.cerca?1+.55*ease(p):1+.14*ease(p),hh=largo[q.f][q.cerca?0:1]*esc*zoom*q.s,ww=hh*im.naturalWidth/im.naturalHeight;
       cx.save();cx.translate(q.x*W,q.y*H);cx.rotate(q.r);cx.scale(Math.max(.25,Math.abs(Math.cos(q.fl))),1);cx.globalAlpha=a*alfa[q.f]*(q.cerca?1:.85);if(q.cerca)cx.filter='blur('+(dpr*.8).toFixed(1)+'px)';if(q.f==='margarita'){cx.shadowColor='rgba(78,88,120,.45)';cx.shadowBlur=3.5*dpr;cx.shadowOffsetY=1*dpr}else if(q.f==='lavanda'){cx.shadowColor='rgba(70,80,120,.3)';cx.shadowBlur=2*dpr}
       cx.drawImage(im,-ww/2,-hh/2,ww,hh);cx.restore()}};
   // Recorrido invisible del ramo: empieza en «Nosotros» y zigzaguea por toda la invitación
