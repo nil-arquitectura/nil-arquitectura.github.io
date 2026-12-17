@@ -180,7 +180,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .mono[hidden]{display:none}
 .mono{position:absolute;left:16px;top:max(12px,env(safe-area-inset-top));width:68px;height:auto;display:block;filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}
 .mono text{text-anchor:middle}
-.pre{position:relative;top:-16px;margin:.1em 0 0;font-style:italic;color:var(--montana-d);font-size:25px}
+.pre{position:relative;top:-38px;margin:.1em 0 0;font-style:italic;color:var(--montana-d);font-size:25px}
 .names{margin:0 0 .32em;font:400 calc(var(--w)*.172)/.9 "Mea Culpa",cursive;color:var(--montana-d);text-shadow:0 0 18px rgba(255,255,255,.8)}
 .names span{display:block}
 .names .n1{transform:translateX(-9%)}
@@ -253,7 +253,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <style>
 #rsvp h2{font-size:calc(var(--w)*.108);white-space:nowrap}
 #cuando{padding-bottom:40px}#rsvp{padding-top:40px}
-#rsvp .favor{margin:0 0 10px;text-align:center;font-style:italic;font-size:20px;color:var(--montana-d)}
+#rsvp .favor{margin:2px 0 4px;text-align:center;font-style:italic;font-size:20px;color:var(--montana-d)}
 .form{max-width:360px;margin:0 auto;display:grid;gap:14px}
 .form label{font-size:15px;color:var(--montana-d)}
 .form input,.form select,.form textarea{width:100%;min-height:48px;margin-top:5px;border:1.5px solid rgba(255,255,255,.85);border-radius:18px;padding:10px 16px;font:16px "IM Fell English",serif;color:var(--tinta);background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.3));-webkit-backdrop-filter:blur(8px) saturate(180%);backdrop-filter:blur(8px) saturate(180%);box-shadow:inset 0 2px 1.5px rgba(255,255,255,.9),inset 0 -1px 3px rgba(255,255,255,.4),inset 0 2px 6px rgba(46,58,90,.08),0 4px 12px rgba(46,58,90,.1)}
@@ -267,8 +267,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .form .btn{width:100%;font-size:15px;letter-spacing:.03em;padding:0 16px}
 </style>
 <section id="rsvp" class="panel">
-  <p class="favor"><span data-fr="Merci de">Favor de</span></p>
-  <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span><h2><span data-fr="Confirmer votre présence">Confirmar tu asistencia</span></h2>
+  <span class="stk lg top" aria-hidden="true"><img src="st_sobre.webp" alt=""></span>
+  <p class="favor"><span data-fr="Merci de">Favor de</span></p><h2><span data-fr="Confirmer votre présence">Confirmar tu asistencia</span></h2>
   <p class="intro"><span data-fr="Remplissez ces informations&amp;nbsp;: WhatsApp s’ouvrira avec votre message prêt à envoyer.">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</span></p>
   <form class="form" id="formrsvp" novalidate>
     <label for="nombre"><span data-fr="Nom ou famille">Nombre o familia</span><input id="nombre" autocomplete="name" placeholder="Ej. Familia López" data-fr-placeholder="Ex. Famille Martin"></label>
