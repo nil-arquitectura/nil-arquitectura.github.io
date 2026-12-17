@@ -9,7 +9,7 @@
 <meta name="description" content="Gabriela y Baptiste se casan · Gabriela et Baptiste se marient · 3 de junio de 2027 · 3 juin 2027">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gabriela & Baptiste · ¡Nos casamos! · Nous nous marions !">
-<meta property="og:description" content="Jueves 3 de junio de 2027 · Jeudi 3 juin 2027">
+<meta property="og:description" content="3 de junio de 2027 · 3 juin 2027">
 <meta property="og:url" content="https://nil-arquitectura.github.io/boda-gyb/">
 <meta property="og:image" content="https://nil-arquitectura.github.io/boda-gyb/sobre-whatsapp.jpg">
 <meta property="og:image:width" content="1200">
@@ -151,7 +151,9 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .stk img{width:74%;height:74%;object-fit:contain;filter:saturate(.92) drop-shadow(0 1px 1px rgba(46,58,90,.18))}
 .stk.top{margin:0 auto 6px}
 /* Oxford: sticker troquelado (borde blanco), pegado debajo del marco */
-.oxst{display:block;width:78px;height:auto;margin:-24px auto 0;position:relative;z-index:2;transform:rotate(-5deg) scale(.6);opacity:0;filter:drop-shadow(0 1px 1.5px rgba(46,58,90,.2)) drop-shadow(0 5px 8px rgba(46,58,90,.12));transition:transform .7s cubic-bezier(.3,1.5,.5,1) .3s,opacity .4s ease .3s}
+#nosotros{padding-bottom:28px}#cuando{padding-top:28px}
+.entre{position:relative;z-index:2;margin:0 auto}
+.oxst{display:block;width:78px;height:auto;margin:0 auto;position:relative;z-index:2;transform:rotate(-5deg) scale(.6);opacity:0;filter:drop-shadow(0 1px 1.5px rgba(46,58,90,.2)) drop-shadow(0 5px 8px rgba(46,58,90,.12));transition:transform .7s cubic-bezier(.3,1.5,.5,1) .3s,opacity .4s ease .3s}
 .oxst.in{opacity:.95;transform:rotate(-5deg) scale(1)}
 .die{width:46px;height:auto;flex:none;transform:rotate(8deg) scale(.6);opacity:0;filter:drop-shadow(0 1px 1px rgba(46,58,90,.2)) drop-shadow(0 4px 6px rgba(46,58,90,.12));transition:transform .7s cubic-bezier(.3,1.5,.5,1) .3s,opacity .4s ease .3s}
 .in .die{opacity:.95;transform:rotate(8deg) scale(1)}
@@ -177,7 +179,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .mono[hidden]{display:none}
 .mono{position:absolute;left:16px;top:max(12px,env(safe-area-inset-top));width:68px;height:auto;display:block;filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}
 .mono text{text-anchor:middle}
-.pre{position:relative;top:-16px;margin:.1em 0 0;font-style:italic;color:var(--montana-d);font-size:16px}
+.pre{position:relative;top:-16px;margin:.1em 0 0;font-style:italic;color:var(--montana-d);font-size:25px}
 .names{margin:0 0 .32em;font:400 calc(var(--w)*.158)/.9 "Mea Culpa",cursive;color:var(--montana-d);text-shadow:0 0 18px rgba(255,255,255,.8)}
 .names span{display:block}
 .names .n1{transform:translateX(-9%)}
@@ -200,10 +202,6 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   <img class="mono" hidden src="monograma.svg" alt="Monograma G y B" data-fr-alt="Monogramme G et B" width="687" height="687">
   <p class="pre"><span data-fr="Nous nous marions&amp;nbsp;!">¡Nos casamos!</span></p>
   <h1 class="names"><span class="n1">Gabriela</span><span class="amp">&amp;</span><span class="n2">Baptiste</span></h1>
-  <p class="fecha"><span data-fr="Jeudi 3 · juin · 2027">Jueves 3 · junio · 2027</span></p>
-  <div class="cuenta lg" aria-label="Cuenta regresiva para la boda" data-fr-aria-label="Compte à rebours jusqu’au mariage">
-    <div><b id="cd-d">–</b><small><span data-fr="jours">días</span></small></div><div><b id="cd-h">–</b><small><span data-fr="heures">horas</span></small></div><div><b id="cd-m">–</b><small>min</small></div><div><b id="cd-s">–</b><small><span data-fr="sec">seg</span></small></div>
-  </div>
   <p class="baja lg"><span data-fr="Faites défiler ↓">Desliza ↓</span></p>
 </section>
 
@@ -228,7 +226,22 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     <p class="frase" data-fr="Nous avons le plaisir de vous inviter à notre mariage à la Mairie d’&lt;span style=&quot;white-space:nowrap&quot;&gt;Aix-les-Bains&lt;/span&gt;, en France.">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia.</p>
     <p class="frase" data-fr="À la suite de la cérémonie, rejoignez-nous à Combloux, dans les Alpes, pour célébrer l’événement.">Después de la ceremonia, los invitamos a continuar la celebración en Combloux, en los Alpes.</p>
   </div>
-  <img class="oxst" src="st_oxford_die.webp" alt="Oxford, el perrito de los novios" data-fr-alt="Oxford, le petit chien des mariés" width="372" height="507">
+</section>
+
+<div class="entre"><img class="oxst" src="st_oxford_die.webp" alt="Oxford, el perrito de los novios" data-fr-alt="Oxford, le petit chien des mariés" width="372" height="507"></div>
+
+<!-- 1b · CUÁNDO: fecha y cuenta regresiva -->
+<style>
+#cuando{text-align:center}
+#cuando .fecha{margin:.1em 0 0;font-size:min(24px,calc(var(--w)*.06))}
+#cuando .cuenta{justify-content:center;width:max-content;margin:18px auto 0}
+</style>
+<section id="cuando" class="panel">
+  <h2><span data-fr="Quand">Cuándo</span></h2>
+  <p class="fecha"><span data-fr="3 · juin · 2027">3 · junio · 2027</span></p>
+  <div class="cuenta lg" aria-label="Cuenta regresiva para la boda" data-fr-aria-label="Compte à rebours jusqu’au mariage">
+    <div><b id="cd-d">–</b><small><span data-fr="jours">días</span></small></div><div><b id="cd-h">–</b><small><span data-fr="heures">horas</span></small></div><div><b id="cd-m">–</b><small>min</small></div><div><b id="cd-s">–</b><small><span data-fr="sec">seg</span></small></div>
+  </div>
 </section>
 
 <div class="hueco"></div>
@@ -273,8 +286,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 .lugar .h{font-size:27px;color:var(--pino);margin:.1em 0}
 .lugar p{margin:0 0 12px}
 .itin{list-style:none;padding:12px 18px;margin:22px auto 0;position:relative;max-width:300px;border-radius:26px}
-.itin::before{content:"";position:absolute;left:101px;top:8px;bottom:8px;border-left:1px dashed var(--salvia)}
-.itin li{display:grid;grid-template-columns:58px 50px 1fr;align-items:center;padding:6px 0}
+.itin::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;border-left:1px dashed var(--salvia)}
+.itin li{display:grid;grid-template-columns:1fr 56px 1fr;column-gap:8px;align-items:center;padding:6px 0}
 .itin .mini.grande{width:54px;height:62px}
 .itin .mini{position:relative;width:42px;height:40px;object-fit:contain;justify-self:center;transform:rotate(var(--g));filter:drop-shadow(0 1px 1px rgba(46,58,90,.2)) drop-shadow(0 3px 5px rgba(46,58,90,.1))}
 .itin b{font-weight:400;color:var(--montana-d);text-align:right}
@@ -366,7 +379,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Sobre
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
   const abrir=()=>{if(busy)return;busy=true;
-    const fin=()=>{b.classList.add('s4');b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
+    const fin=()=>{b.classList.add('s4');window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
     if(reduce){b.classList.add('s1','s2','s3');fin();return}
     b.classList.add('s1');setTimeout(()=>b.classList.add('s2'),350);setTimeout(()=>b.classList.add('s3'),1150);setTimeout(fin,2450);setTimeout(()=>$('sobre').style.display='none',4200)};
   $('seal').addEventListener('click',abrir);
@@ -433,13 +446,23 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   const columnas=mezcla([...Array(N).keys()]),filas=mezcla([...Array(N).keys()]);
   const nuevo=(q,arriba)=>{const f=sigFam();q.f=f;q.x=Math.min(.95,Math.max(.05,(q.col+.15+Math.random()*.7)/N));q.y=arriba?-.04-Math.random()*.18:(q.fila+Math.random()*.8)/N;q.im=sprs[f][Math.random()*sprs[f].length|0];q.cerca=Math.random()<.3;q.s=.88+Math.random()*.24;q.r=Math.random()*6.3;q.vr=(Math.random()-.5)*.02;q.vy=(q.cerca?1.3:.85)*(.0005+Math.random()*.0002);q.sw=Math.random()*6.3;q.fl=Math.random()*6.3;return q};
   const pet=[...Array(N).keys()].map(i=>nuevo({col:columnas[i],fila:filas[i]},false));
-  const dibPet=(a)=>{cx.clearRect(0,0,W,H);if(a<.01)return;
-    for(const q of pet){q.y+=q.vy+vel*.00004;q.sw+=.018;q.fl+=.035;q.r+=q.vr+vel*.0003;q.x+=Math.sin(q.sw)*.0009;
+  const dibPet=(a,solo)=>{cx.clearRect(0,0,W,H);if(a<.01)return;
+    for(const q of solo?[]:pet){q.y+=q.vy+vel*.00004;q.sw+=.018;q.fl+=.035;q.r+=q.vr+vel*.0003;q.x+=Math.sin(q.sw)*.0009;
       if(q.y>1.06)nuevo(q,true); if(q.y<-.6)q.y=1.05;
       const im=q.im;if(!im.complete||!im.naturalWidth)continue;
       const esc=Math.max(W/1260,H/1785)*(W/dpr<600?.6:1),zoom=q.cerca?1+.55*ease(p):1+.14*ease(p),hh=largo[q.f][q.cerca?0:1]*esc*zoom*q.s,ww=hh*im.naturalWidth/im.naturalHeight;
       cx.save();cx.translate(q.x*W,q.y*H);cx.rotate(q.r);cx.scale(Math.max(.25,Math.abs(Math.cos(q.fl))),1);cx.globalAlpha=a*alfa[q.f]*(q.cerca?1:.85);if(q.cerca)cx.filter='blur('+(dpr*.8).toFixed(1)+'px)';if(q.f==='margarita'){cx.shadowColor='rgba(78,88,120,.45)';cx.shadowBlur=3.5*dpr;cx.shadowOffsetY=1*dpr}else if(q.f==='lavanda'){cx.shadowColor='rgba(70,80,120,.3)';cx.shadowBlur=2*dpr}
-      cx.drawImage(im,-ww/2,-hh/2,ww,hh);cx.restore()}};
+      cx.drawImage(im,-ww/2,-hh/2,ww,hh);cx.restore()}
+    /* ráfaga del sobre: los pétalos salen del centro, se abren y caen girando */
+    const ahora=performance.now(),esc2=Math.max(W/1260,H/1785)*(W/dpr<600?.6:1);
+    for(const q of rafaga){if(q.t0>0){q.t0-=16;continue}
+      q.vy+=.00016;q.vx*=.985;q.vy*=.985;q.x+=q.vx+Math.sin(q.sw)*.0008;q.y+=q.vy;q.sw+=.03;q.fl+=.06;q.r+=q.vr;
+      const im=q.im;if(!im.complete||!im.naturalWidth||q.y>1.1)continue;
+      const vida=Math.min(1,(lluvia-ahora)/1500),hh=largo[q.f][0]*esc2*1.45*q.s,ww=hh*im.naturalWidth/im.naturalHeight;
+      cx.save();cx.translate(q.x*W,q.y*H);cx.rotate(q.r);cx.scale(Math.max(.25,Math.abs(Math.cos(q.fl))),1);cx.globalAlpha=Math.max(0,vida)*alfa[q.f];
+      if(q.f==='margarita'){cx.shadowColor='rgba(78,88,120,.45)';cx.shadowBlur=3.5*dpr;cx.shadowOffsetY=1*dpr}
+      cx.drawImage(im,-ww/2,-hh/2,ww,hh);cx.restore()}
+    if(rafaga.length&&ahora>lluvia)rafaga=[]};
   // Recorrido invisible del ramo: empieza en «Nosotros» y zigzaguea por toda la invitación
   const trazar=()=>{const sv=$('sendero'),ruta=$('ruta');const h=hoja.scrollHeight,w=hoja.clientWidth;sv.setAttribute('height',h);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
     const secs=[...hoja.querySelectorAll('section')].slice(1),hr=hoja.getBoundingClientRect(),tr=secs[0].querySelector('h2').getBoundingClientRect();
@@ -448,7 +471,11 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     for(const s of secs){const y2=s.offsetTop+s.offsetHeight*.5,x2=lado?w-26:26;d+=` C${x} ${(y+y2)/2} ${x2} ${(y+y2)/2} ${x2} ${y2}`;x=x2;y=y2;lado^=1;
       const y3=s.offsetTop+s.offsetHeight+30,x3=w*.5;d+=` C${x} ${(y+y3)/2} ${x3} ${y3-60} ${x3} ${y3}`;x=x3;y=y3}
     ruta.setAttribute('d',d);rutaL=ruta.getTotalLength()};
-  let rutaL=0,inicioY=0,fa=0;
+  let rutaL=0,inicioY=0,fa=0,lluvia=0;
+  /* al abrir el sobre: lluvia de pétalos sobre la portada durante unos segundos */
+  window.lluviaPetalos=()=>{lluvia=performance.now()+7000;rafaga=[...Array(34)].map((_,i)=>{const f=sigFam(),an=-Math.PI/2+(Math.random()-.5)*2.6,v=.006+Math.random()*.011;
+    return {f,im:sprs[f][Math.random()*sprs[f].length|0],x:.5+(Math.random()-.5)*.25,y:.55,vx:Math.cos(an)*v*.75,vy:Math.sin(an)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*.12,fl:Math.random()*6.3,sw:Math.random()*6.3,s:.9+Math.random()*.5,t0:i*18}})};
+  let rafaga=[];
 
   const frame=()=>{const t=clamp((scrollY-ini)/(fin-ini));vel=vel*.9+(scrollY-last)*.1;last=scrollY;p+=(t-p)*(reduce?1:.08);const e=ease(p);
     if(!reduce){l1.style.transform=`translate3d(0,${-e*1.5}%,0) scale(${1+.14*e})`;l2.style.transform=`scale(${1+.55*e})`;nov.style.transform=`scale(${1+.4*e})`;}
@@ -459,7 +486,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
       if(t>0){const r=nov.querySelector('img').getBoundingClientRect(),hr=hoja.getBoundingClientRect(),tx=r.left+r.width*.25-hr.left,ty=r.top+r.height*.42-hr.top;X+=(tx-X)*t;Y+=(ty-Y)*t;k=1-.55*t}
       pu.setAttribute('x',X-21);pu.setAttribute('y',Y-56);pu.setAttribute('transform',`rotate(${(sw*(1-t)).toFixed(2)} ${X} ${Y}) translate(${X} ${Y}) scale(${k}) translate(${-X} ${-Y})`);pu.style.opacity=b.classList.contains('s4')&&scrollY+innerHeight>inicioY+80?(.8*(1-t)).toFixed(3):0}
     /* pétalos solo entre «Su mirada» y el final de «Regalos»; se desvanecen suavemente al salir */
-    const rg=$('regalos'),desde=$('album').offsetTop-innerHeight*.6,hasta=rg.offsetTop+rg.offsetHeight-innerHeight*.35,act=b.classList.contains('s4')&&scrollY>desde&&scrollY<hasta;fa+=((act?1:0)-fa)*.04;cv.classList.toggle('on',fa>.01);dibPet(reduce?0:fa);
+    const rg=$('regalos'),desde=$('album').offsetTop-innerHeight*.6,hasta=rg.offsetTop+rg.offsetHeight-innerHeight*.35,llov=performance.now()<lluvia,act=b.classList.contains('s4')&&(llov||scrollY>desde&&scrollY<hasta),soloRafaga=llov&&!(scrollY>desde&&scrollY<hasta);fa+=((act?1:0)-fa)*.04;cv.classList.toggle('on',fa>.01);dibPet(reduce?0:fa,soloRafaga);
 
     requestAnimationFrame(frame)};
   addEventListener('resize',medir);addEventListener('load',medir);document.fonts?.ready.then(medir);medir();requestAnimationFrame(frame);
