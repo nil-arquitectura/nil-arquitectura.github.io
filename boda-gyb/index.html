@@ -488,9 +488,9 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
     if(!reduce){l1.style.transform=`translate3d(0,${-e*1.5}%,0) scale(${1+.14*e})`;l2.style.transform=`scale(${1+.55*e})`;nov.style.transform=`scale(${1+.4*e})`;}
     glow.style.opacity=(e*.55).toFixed(3);
     if(rutaL){const ruta=$('ruta'),pr=clamp((scrollY+innerHeight*.5-inicioY)/(hoja.scrollHeight-inicioY-innerHeight*.45)),pt=ruta.getPointAtLength(rutaL*pr),pu=$('punta'),sw=Math.sin(performance.now()/800)*6+vel*.12;
-      /* tramo final: el ramo vuela al ramo de la novia y se desvanece */
+      /* tramo final: el ramo vuela a la mano de la novia y se desvanece */
       const t=ease(clamp((pr-.86)/.13));let X=pt.x,Y=pt.y,k=1;
-      if(t>0){const r=nov.querySelector('img').getBoundingClientRect(),hr=hoja.getBoundingClientRect(),tx=r.left+r.width*.25-hr.left,ty=r.top+r.height*.42-hr.top;X+=(tx-X)*t;Y+=(ty-Y)*t;k=1-.55*t}
+      if(t>0){const r=nov.querySelector('img').getBoundingClientRect(),hr=hoja.getBoundingClientRect(),tx=r.left+r.width*.34-hr.left,ty=r.top+r.height*.27-hr.top;X+=(tx-X)*t;Y+=(ty-Y)*t;k=1-.55*t}
       pu.setAttribute('x',X-21);pu.setAttribute('y',Y-56);pu.setAttribute('transform',`rotate(${(sw*(1-t)).toFixed(2)} ${X} ${Y}) translate(${X} ${Y}) scale(${k}) translate(${-X} ${-Y})`);pu.style.opacity=b.classList.contains('s4')&&scrollY+innerHeight>inicioY+80?(.8*(1-t)).toFixed(3):0}
     /* pétalos solo entre «Su mirada» y el final de «Regalos»; se desvanecen suavemente al salir */
     const rg=$('regalos'),desde=$('album').offsetTop-innerHeight*.6,hasta=rg.offsetTop+rg.offsetHeight-innerHeight*.35,llov=performance.now()<lluvia,act=b.classList.contains('s4')&&(llov||scrollY>desde&&scrollY<hasta),soloRafaga=llov&&!(scrollY>desde&&scrollY<hasta);fa+=((act?1:0)-fa)*.04;cv.classList.toggle('on',fa>.01);dibPet(reduce?0:fa,soloRafaga);
