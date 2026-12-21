@@ -132,10 +132,10 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 @keyframes gira{to{transform:rotate(360deg)}}
 </style>
 <nav class="idioma lg" aria-label="Idioma · Langue"><button type="button" data-l="es" lang="es" aria-pressed="true">ES</button><button type="button" data-l="fr" lang="fr" aria-pressed="false">FR</button></nav>
-<button class="musica lg" id="musica" aria-label="Música (pendiente)" data-fr-aria-label="Musique (à venir)" title="Música pendiente: aún no hay canción" data-fr-title="Musique à venir">
+<button class="musica lg" id="musica" aria-label="Pausar o poner la música" data-fr-aria-label="Mettre en pause ou relancer la musique" title="Pausar o poner la música" data-fr-title="Mettre en pause ou relancer la musique">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
 </button>
-<audio id="audio" loop preload="none"></audio>
+<audio id="audio" loop preload="auto" src="cancion.mp3"></audio>
 
 <main class="hoja" id="hoja">
 <svg class="sendero" id="sendero" aria-hidden="true"><path id="ruta"/><image id="punta" href="flores/ramo.webp" width="42" height="61" x="-99" y="-99"/></svg>
@@ -385,11 +385,12 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Sobre
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
   const abrir=()=>{if(busy)return;busy=true;
+    {const a=$('audio');a.volume=.75;a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})} /* la canción empieza al tocar el sello */
     const fin=()=>{b.classList.add('s4');window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
     if(reduce){b.classList.add('s1','s2','s3');fin();return}
     b.classList.add('s1');setTimeout(()=>b.classList.add('s2'),350);setTimeout(()=>b.classList.add('s3'),1150);setTimeout(fin,2450);setTimeout(()=>$('sobre').style.display='none',4200)};
   $('seal').addEventListener('click',abrir);
-  // Música (se conecta cuando tengamos la canción)
+  // Música: botón para pausar / volver a poner
   $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title=document.documentElement.lang==='fr'?'Musique à venir':'Aún no hay canción cargada';return}
     if(a.paused){a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{a.pause();$('musica').classList.remove('on')}});
   // Cuenta regresiva (fecha de ejemplo)
