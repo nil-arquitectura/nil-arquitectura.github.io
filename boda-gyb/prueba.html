@@ -224,7 +224,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 <section id="nosotros" class="panel">
   <h2><span data-fr="Nous deux">Nosotros</span></h2>
   <div class="marco lg texto">
-    <p class="frase" data-fr="Nous avons le plaisir de vous inviter à notre mariage à la Mairie d’&lt;span style=&quot;white-space:nowrap&quot;&gt;Aix-les-Bains&lt;/span&gt;, en France.">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia.</p>
+    <p class="frase" data-fr="Nous avons le plaisir de vous inviter à notre mariage à la Mairie d’&lt;span style=&quot;white-space:nowrap&quot;&gt;Aix-les-Bains&lt;/span&gt;.">Tenemos el placer de invitarlos a la celebración de nuestro matrimonio en la Mairie de <span style="white-space:nowrap">Aix-les-Bains</span>, Francia.</p>
     <p class="frase" data-fr="À la suite de la cérémonie, rejoignez-nous à Combloux, dans les Alpes, pour célébrer l’événement.">Después de la ceremonia, los invitamos a continuar la celebración en Combloux, en los Alpes.</p>
   </div>
 </section>
@@ -302,11 +302,10 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
 </style>
 <section id="donde" class="panel">
   <h2 style="margin-top:-28px;margin-bottom:.45em"><span data-fr="Quand et où">Cuándo y dónde</span></h2>
-  <div class="lugar lg" style="position:relative"><h3><span data-fr="Cérémonie">Ceremonia</span><img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">17:00 h</div><p data-fr="Mairie d’Aix-les-Bains&lt;br&gt;Aix-les-Bains, France">Mairie d’Aix-les-Bains<br>Aix-les-Bains, Francia</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+d%27Aix-les-Bains" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
+  <div class="lugar lg" style="position:relative"><h3><span data-fr="Cérémonie">Ceremonia</span><img class="die" src="st_anillos_die.webp" alt="" aria-hidden="true"></h3><div class="h">15:00 h</div><p data-fr="Mairie d’Aix-les-Bains&lt;br&gt;Aix-les-Bains, France">Mairie d’Aix-les-Bains<br>Aix-les-Bains, Francia</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+d%27Aix-les-Bains" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
   <div class="lugar lg" style="position:relative"><h3><span data-fr="Réception">Recepción</span><img class="die" src="st_copas_die.webp" alt="" aria-hidden="true"></h3><div class="h">19:00 h</div><p data-fr="Combloux, dans les Alpes">Combloux, en los Alpes franceses</p><a class="btn lg" href="https://www.google.com/maps/search/?api=1&amp;query=Combloux%2C+France" target="_blank" rel="noopener" data-fr="Itinéraire">Cómo llegar</a></div>
   <div class="lugar lg"><h3 data-fr="Tenue">Código de vestimenta</h3><p style="margin:6px 0 0" data-fr="Tenue correcte exigée">Casual formal</p></div>
   <ul class="itin lg" id="itin"></ul>
-  <p class="nota"><span data-fr="Horaires à confirmer">Horarios de ejemplo</span></p>
 </section>
 
 <div class="hueco chico"></div>
@@ -394,7 +393,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title=document.documentElement.lang==='fr'?'Musique à venir':'Aún no hay canción cargada';return}
     if(a.paused){a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{a.pause();$('musica').classList.remove('on')}});
   // Cuenta regresiva (fecha de ejemplo)
-  const boda=new Date(Date.UTC(2027,5,3,15,0)); /* 3 de junio de 2027, 17:00 hora de Francia (provisional) */ const p2=n=>String(n).padStart(2,'0');
+  const boda=new Date(Date.UTC(2027,5,3,13,0)); /* 3 de junio de 2027, 15:00 hora de Francia (ceremonia) */ const p2=n=>String(n).padStart(2,'0');
   const tic=()=>{let t=Math.max(0,boda-new Date());const d=Math.floor(t/864e5);t%=864e5;
     $('cd-d').textContent=d;$('cd-h').textContent=p2(Math.floor(t/36e5));$('cd-m').textContent=p2(Math.floor(t%36e5/6e4));$('cd-s').textContent=p2(Math.floor(t%6e4/1e3))};
   tic();setInterval(tic,1000);
@@ -403,7 +402,7 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   $('polas').innerHTML=cols.map((c,i)=>`<div class="lg" style="--r:${[-3,2,-1.5,2.5,-2,1][i]}deg;--c:${c}77"><i></i></div>`).join('');
   // Itinerario
   const FR=()=>document.documentElement.lang==='fr';
-  const it=[['17:00','Ceremonia','Cérémonie','anillos'],['18:00','Cóctel','Cocktail','martini'],['19:00','Recepción','Réception','copas'],['20:30','Cena','Dîner','cubiertos'],['22:00','Baile','Soirée dansante','baile']];
+  const it=[['15:00','Ceremonia','Cérémonie','anillos'],['19:00','Recepción','Réception','copas'],['21:00','Cena','Dîner','cubiertos'],['22:30','Baile y fiesta','Soirée dansante','baile']];
   const pintaIt=()=>$('itin').innerHTML=it.map(([h,es,fr,k],n)=>[h,FR()?fr:es,k]).map(([h,t,k],n)=>`<li><b>${h}</b><img class="mini${k==='baile'?' grande':''}" src="st_${k}_die.webp" alt="" style="--g:${n%2?7:-7}deg"><span>${t}</span></li>`).join('');
   // Confirmación de asistencia → WhatsApp
   const tel=''; // número de los novios con lada, ej. 5214421234567 (se usa en ambos botones)
