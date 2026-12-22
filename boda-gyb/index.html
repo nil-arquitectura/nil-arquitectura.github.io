@@ -387,14 +387,23 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Sobre
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
   const abrir=()=>{if(busy)return;busy=true;
-    {const a=$('audio');a.volume=.75;a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})} /* la canción empieza al tocar el sello */
-    const fin=()=>{b.classList.add('s4');window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
+    prepAudio(); /* se desbloquea al tocar el sello, en silencio */
+    const fin=()=>{b.classList.add('s4');sonar();window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
     if(reduce){b.classList.add('s1','s2','s3');fin();return}
     b.classList.add('s1');setTimeout(()=>b.classList.add('s2'),350);setTimeout(()=>b.classList.add('s3'),1150);setTimeout(fin,2450);setTimeout(()=>$('sobre').style.display='none',4200)};
+  // Música: arranca en silencio al tocar el sello y entra con fade justo cuando salen las flores
+  const VOL=.4,FADE=3.5;let ac=null,g=null,quieto=false;
+  const prepAudio=()=>{const a=$('audio');
+    try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!ac){ac=new C();g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(a).connect(g).connect(ac.destination)}ac&&ac.resume()}catch(_){ac=null}
+    if(!ac)a.volume=0;a.play().catch(()=>{})};
+  const sonar=()=>{const a=$('audio');if(quieto)return;try{a.currentTime=0}catch(_){}
+    if(ac){const t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL,t+FADE)}
+    else{a.volume=0;const t0=performance.now(),iv=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/(FADE*1e3));a.volume=VOL*k;if(k>=1)clearInterval(iv)},80)}
+    a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})};
   $('seal').addEventListener('click',abrir);
   // Música: botón para pausar / volver a poner
   $('musica').addEventListener('click',()=>{const a=$('audio');if(!a.src){$('musica').title=document.documentElement.lang==='fr'?'Musique à venir':'Aún no hay canción cargada';return}
-    if(a.paused){a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{a.pause();$('musica').classList.remove('on')}});
+    if(a.paused){quieto=false;if(ac){ac.resume();g.gain.value=VOL}else a.volume=VOL;a.play().then(()=>$('musica').classList.add('on')).catch(()=>{})}else{quieto=true;a.pause();$('musica').classList.remove('on')}});
   // Cuenta regresiva (fecha de ejemplo)
   const boda=new Date(Date.UTC(2027,5,3,13,0)); /* 3 de junio de 2027, 15:00 hora de Francia (ceremonia) */ const p2=n=>String(n).padStart(2,'0');
   const tic=()=>{let t=Math.max(0,boda-new Date());const d=Math.floor(t/864e5);t%=864e5;
