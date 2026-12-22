@@ -387,8 +387,8 @@ h2{font:400 calc(var(--w)*.12)/1 "Mea Culpa",cursive;color:var(--montana-d);marg
   // Sobre
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let busy=false;
   const abrir=()=>{if(busy)return;busy=true;
-    prepAudio(); /* se desbloquea al tocar el sello, en silencio */
-    const fin=()=>{b.classList.add('s4');setTimeout(sonar,2000); /* fade 2 s después de los pétalos */window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
+    prepAudio();setTimeout(sonar,450); /* fade 2 s antes de los pétalos (los pétalos salen a 2.45 s) */
+    const fin=()=>{b.classList.add('s4');window.lluviaPetalos&&window.lluviaPetalos();b.classList.remove('cerrado');document.documentElement.style.overflow='';$('sobre').setAttribute('aria-hidden','true')};
     if(reduce){b.classList.add('s1','s2','s3');fin();return}
     b.classList.add('s1');setTimeout(()=>b.classList.add('s2'),350);setTimeout(()=>b.classList.add('s3'),1150);setTimeout(fin,2450);setTimeout(()=>$('sobre').style.display='none',4200)};
   // Música: arranca en silencio al tocar el sello y entra con fade justo cuando salen las flores
